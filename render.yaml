@@ -1,0 +1,18 @@
+# Render blueprint for the collaboration server (free plan).
+# The web app is deployed separately on Cloudflare Pages; see docs/deploy.md.
+services:
+  - type: web
+    name: darkcodes-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node apps/server/src/index.ts
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOWED_ORIGINS
+        sync: false # set to your Cloudflare Pages URL, e.g. https://darkcodes.pages.dev

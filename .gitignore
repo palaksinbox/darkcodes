@@ -1,0 +1,11 @@
+node_modules/
+apps/web/dist/
+.e2e-data/
+test-results/
+playwright-report/
+coverage/
+bench/results/
+.env
+.env.*
+*.tmp.mjs
+.DS_Store

@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers for the web app.
+# connect-src allows the collaboration server on Render; replace the wildcard
+# with your server's exact host once it is deployed (docs/deploy.md, step 4).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.onrender.com wss://*.onrender.com; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
